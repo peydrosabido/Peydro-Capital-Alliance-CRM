@@ -128,7 +128,7 @@ in the page's language). Once Telegram is on, the team's group also gets a short
 values and the only place to change them; no GitHub variables are needed.
 
 **Now:** website `https://www.peydrocapitalalliance.com`, CRM `https://crm.peydrocapitalalliance.com`.
-DNS at Hostinger: `A @` → GitHub's 4 addresses, `CNAME www` and `CNAME crm` → `<GitHub account>.github.io`, plus the Zoho email records.
+DNS at Hostinger: `A @`, `CNAME www` and `CNAME crm` → the values Vercel shows in each project's Domains page, plus the Zoho and Resend email records.
 
 **Moving to another GitHub account, host or domain:** follow `docs/migration.md` in the website repo. It covers both, and its
 "Check the forms flow" action tells you if something was missed.
@@ -173,7 +173,7 @@ psql -f supabase/tests/setup.sql && for f in supabase/migrations/*.sql; do psql 
 
 ## Put it online
 
-**Now: GitHub Pages.** `.github/workflows/deploy.yml` builds the app and publishes it on every push to `main`
-(Settings → Pages → Source: GitHub Actions, Custom domain `crm.peydrocapitalalliance.com`).
-Address: `https://crm.peydrocapitalalliance.com/` (the old github.io address forwards there).
+**Now: Vercel,** connected to this repository (settings in `vercel.json`). Every push to `main` is published; every pull request
+gets a preview address. Address: `https://crm.peydrocapitalalliance.com/`.
+A preview opens and lets people log in, but the server refuses its invitations and reassignment emails: it only accepts the real address.
 Pages use `#/…` addresses, so no redirect rules are needed on any host. The app asks search engines not to index it.
